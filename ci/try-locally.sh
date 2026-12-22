@@ -36,8 +36,14 @@ if [ "${1:-}" = --nightly ]; then
 fi
 
 branch=${1:?usage: try-locally.sh <branch> | --nightly [<branch> ...]}
-git -C "$repo" checkout -q "$branch" || exit 2
-base=$(git -C "$repo" merge-base origin/main HEAD)
+# Grade what GitHub grades: the branch merged into main, against main.
+git -C "$repo" rev-parse -q --verify "origin/$branch" >/dev/null || exit 2
+base=$(git -C "$repo" rev-parse origin/main) || exit 2
+git -C "$repo" checkout -q --detach "$base" || exit 2
+git -C "$repo" -c user.name=ci -c user.email=ci@localhost merge -q --no-edit "origin/$branch" || {
+  echo "$branch does not merge cleanly into main; GitHub runs no checks on it" >&2
+  exit 2
+}
 cd "$repo" || exit 2
 
 arch=0

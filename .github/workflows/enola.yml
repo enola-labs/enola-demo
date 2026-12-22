@@ -25,13 +25,14 @@ jobs:
           fail-on: layers,cycles
 
   # The four apps as one system (cluster.yaml). Fails when the change breaks a call
-  # between them or a rule in an enola-intent.yaml.
+  # between them or a rule in an enola-intent.yaml. Like the architecture job it
+  # grades the merge commit, so changes that reached main after the branch was cut
+  # are not read as the branch's doing.
   system:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 0
       - name: Install enola
         env:

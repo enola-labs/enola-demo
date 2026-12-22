@@ -33,11 +33,6 @@ export interface Account {
   phone: string;
 }
 
-export interface Promotion {
-  id: string;
-  title: string;
-  discountPercent: number;
-}
 
 export interface Session {
   token: string;

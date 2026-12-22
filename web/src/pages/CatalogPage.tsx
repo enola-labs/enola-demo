@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import { addToCart } from "../api/cart";
 import { listProducts } from "../api/catalog";
-import { PromotionBanner } from "../components/PromotionBanner";
 import { money } from "../format";
 import { useAsync } from "../useAsync";
 
@@ -10,7 +9,6 @@ export function CatalogPage() {
   if (error) return <p>{error}</p>;
   return (
     <main>
-      <PromotionBanner />
       <ul>
         {products?.map((p) => (
           <li key={p.id}>

@@ -56,17 +56,20 @@ pull requests stay open and are never merged here: every scenario is graded agai
 the same main, and some of them are alternatives to each other. To try merging them,
 use a fork (see [Try it on GitHub](#try-it-on-github)).
 
-| Pull request | The change | architecture | system |
-|---|---|---|---|
-| [#8](https://github.com/enola-labs/enola-demo/pull/8) `scenario/rename-promotions` | the API serves `/promotions` at `/offers` | passes | **fails**: `web/src/api/catalog.ts:15` still calls `GET /api/v1/promotions` |
-| [#13](https://github.com/enola-labs/enola-demo/pull/13) `scenario/rename-promotions-everywhere` | the same rename, with the web app's call changed in the same commit | passes | passes |
-| [#3](https://github.com/enola-labs/enola-demo/pull/3) `scenario/drop-promotions` | the web app removes the promotions banner and its API call | passes | **fails**: `GET /api/v1/promotions` lost its last caller |
-| [#10](https://github.com/enola-labs/enola-demo/pull/10) `scenario/show-wishlist` | the Android app shows a wishlist from `GET wishlist` | passes | **fails**: no backend serves `/api/v1/wishlist` |
-| [#12](https://github.com/enola-labs/enola-demo/pull/12) `scenario/serve-wishlist` | the API serves `GET /api/v1/wishlist` | passes | passes |
-| [#7](https://github.com/enola-labs/enola-demo/pull/7) `scenario/admin-orders` | the iOS app lets staff list every order through an admin endpoint | passes | **fails**: rule `admin-is-web-only` |
-| [#11](https://github.com/enola-labs/enola-demo/pull/11) `scenario/login-redirect` | the web app's HTTP client sends an expired session to the login page | **fails** in `web`: `api` imports `pages`, and a new file cycle | passes |
-| [#9](https://github.com/enola-labs/enola-demo/pull/9) `scenario/drop-recommendations` | the API removes `/products/{id}/recommendations`, which nothing calls | passes | passes |
-| [#14](https://github.com/enola-labs/enola-demo/pull/14) `scenario/show-recommendations` | the web app shows related products from that route | passes | passes |
+Five of them fail, each on one check; every other check on them passes. A failing
+check is enola stopping the change, which is what those scenarios are for.
+
+| Pull request | The change | Result |
+|---|---|---|
+| [#8](https://github.com/enola-labs/enola-demo/pull/8) `scenario/rename-promotions` | the API serves `/promotions` at `/offers` | **fails** in `system`: `web/src/api/catalog.ts:15` still calls `GET /api/v1/promotions` |
+| [#13](https://github.com/enola-labs/enola-demo/pull/13) `scenario/rename-promotions-everywhere` | the same rename, with the web app's call changed in the same commit | passes |
+| [#3](https://github.com/enola-labs/enola-demo/pull/3) `scenario/drop-promotions` | the web app removes the promotions banner and its API call | **fails** in `system`: `GET /api/v1/promotions` lost its last caller |
+| [#10](https://github.com/enola-labs/enola-demo/pull/10) `scenario/show-wishlist` | the Android app shows a wishlist from `GET wishlist` | **fails** in `system`: no backend serves `/api/v1/wishlist` |
+| [#12](https://github.com/enola-labs/enola-demo/pull/12) `scenario/serve-wishlist` | the API serves `GET /api/v1/wishlist` | passes |
+| [#7](https://github.com/enola-labs/enola-demo/pull/7) `scenario/admin-orders` | the iOS app lets staff list every order through an admin endpoint | **fails** in `system`: rule `admin-is-web-only` |
+| [#11](https://github.com/enola-labs/enola-demo/pull/11) `scenario/login-redirect` | the web app's HTTP client sends an expired session to the login page | **fails** in `architecture (web)`: `api` imports `pages`, and a new file cycle |
+| [#9](https://github.com/enola-labs/enola-demo/pull/9) `scenario/drop-recommendations` | the API removes `/products/{id}/recommendations`, which nothing calls | passes |
+| [#14](https://github.com/enola-labs/enola-demo/pull/14) `scenario/show-recommendations` | the web app shows related products from that route | passes |
 
 In a fork, `scenario/show-wishlist` passes once `scenario/serve-wishlist` is
 merged. The last two pass one at a time; merged together, the nightly job fails,

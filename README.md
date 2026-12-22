@@ -9,8 +9,8 @@ every build stays green.
 [enola](https://github.com/enola-labs/enola) sees across them. [`cluster.yaml`](cluster.yaml)
 lists the four apps as one system, and enola joins every client call to the backend
 route it reaches. This repository shows that in CI: a pull request is graded on
-each app alone and on the system as a whole, and the scenario branches are pull
-requests waiting to be opened.
+each app alone and on the system as a whole. Each scenario below is an open pull
+request.
 
 | Directory | What it is | Calls |
 |---|---|---|
@@ -51,29 +51,34 @@ client call reaches no route, or a rule is broken.
 
 ## The scenarios
 
-Each is a branch with one commit on main.
+Each is a branch with one commit on main and an open pull request against it. The
+pull requests stay open and are never merged here: every scenario is graded against
+the same main, and some of them are alternatives to each other. To try merging them,
+use a fork (see [Try it on GitHub](#try-it-on-github)).
 
-| Branch | The change | architecture | system |
+| Pull request | The change | architecture | system |
 |---|---|---|---|
-| `scenario/rename-promotions` | the API serves `/promotions` at `/offers` | passes | **fails**: `web/src/api/catalog.ts:15` still calls `GET /api/v1/promotions` |
-| `scenario/rename-promotions-everywhere` | the same rename, with the web app's call changed in the same commit | passes | passes |
-| `scenario/drop-promotions` | the web app removes the promotions banner and its API call | passes | **fails**: `GET /api/v1/promotions` lost its last caller |
-| `scenario/show-wishlist` | the Android app shows a wishlist from `GET wishlist` | passes | **fails**: no backend serves `/api/v1/wishlist` |
-| `scenario/serve-wishlist` | the API serves `GET /api/v1/wishlist` | passes | passes |
-| `scenario/admin-orders` | the iOS app lets staff list every order through an admin endpoint | passes | **fails**: rule `admin-is-web-only` |
-| `scenario/login-redirect` | the web app's HTTP client sends an expired session to the login page | **fails** in `web`: `api` imports `pages`, and a new file cycle | passes |
-| `scenario/drop-recommendations` | the API removes `/products/{id}/recommendations`, which nothing calls | passes | passes |
-| `scenario/show-recommendations` | the web app shows related products from that route | passes | passes |
+| [#8](https://github.com/enola-labs/enola-demo/pull/8) `scenario/rename-promotions` | the API serves `/promotions` at `/offers` | passes | **fails**: `web/src/api/catalog.ts:15` still calls `GET /api/v1/promotions` |
+| [#13](https://github.com/enola-labs/enola-demo/pull/13) `scenario/rename-promotions-everywhere` | the same rename, with the web app's call changed in the same commit | passes | passes |
+| [#3](https://github.com/enola-labs/enola-demo/pull/3) `scenario/drop-promotions` | the web app removes the promotions banner and its API call | passes | **fails**: `GET /api/v1/promotions` lost its last caller |
+| [#10](https://github.com/enola-labs/enola-demo/pull/10) `scenario/show-wishlist` | the Android app shows a wishlist from `GET wishlist` | passes | **fails**: no backend serves `/api/v1/wishlist` |
+| [#12](https://github.com/enola-labs/enola-demo/pull/12) `scenario/serve-wishlist` | the API serves `GET /api/v1/wishlist` | passes | passes |
+| [#7](https://github.com/enola-labs/enola-demo/pull/7) `scenario/admin-orders` | the iOS app lets staff list every order through an admin endpoint | passes | **fails**: rule `admin-is-web-only` |
+| [#11](https://github.com/enola-labs/enola-demo/pull/11) `scenario/login-redirect` | the web app's HTTP client sends an expired session to the login page | **fails** in `web`: `api` imports `pages`, and a new file cycle | passes |
+| [#9](https://github.com/enola-labs/enola-demo/pull/9) `scenario/drop-recommendations` | the API removes `/products/{id}/recommendations`, which nothing calls | passes | passes |
+| [#14](https://github.com/enola-labs/enola-demo/pull/14) `scenario/show-recommendations` | the web app shows related products from that route | passes | passes |
 
-`scenario/show-wishlist` passes once `scenario/serve-wishlist` is merged. The last
-two pass one at a time; merged together, the nightly job fails, because the web
-app calls a route the API no longer serves.
+In a fork, `scenario/show-wishlist` passes once `scenario/serve-wishlist` is
+merged. The last two pass one at a time; merged together, the nightly job fails,
+because the web app calls a route the API no longer serves. Some branches edit the
+same lines, so once one is merged the other no longer merges cleanly:
+`drop-promotions` with `rename-promotions-everywhere` or `show-recommendations`,
+and `drop-recommendations` with either promotions rename.
 
 ## Try it on your machine
 
 You need git, bash, python3 and [enola](https://github.com/enola-labs/enola#quickstart)
-on your `PATH`, at a release that includes the fixes listed under
-[Requirements](#requirements). From the repository root:
+on your `PATH`, 0.5.10 or later (see [Requirements](#requirements)). From the repository root:
 
 ```sh
 ci/try-locally.sh scenario/rename-promotions
@@ -97,11 +102,16 @@ enola check cluster.yaml
 
 ## Try it on GitHub
 
+In this repository, open any of the pull requests above: the `enola` workflow has
+run both jobs, failing findings appear as annotations on the pull request's files,
+and each job's summary has the verdict.
+
+To merge scenarios and see what happens next:
+
 1. Fork this repository, or push it to one of your own.
 2. Push the scenario branches too: `git push origin 'refs/heads/scenario/*:refs/heads/scenario/*'`.
-3. Open a pull request from a scenario branch into main. The `enola` workflow runs
-   both jobs; failing findings appear as annotations on the pull request's files
-   and in each job's summary.
+3. Open a pull request from a scenario branch into main, and merge the ones you
+   want. Every pull request is graded as merged into main as it is now.
 4. Run the `nightly` workflow by hand (Actions, nightly, Run workflow) after merging
    `scenario/drop-recommendations` and `scenario/show-recommendations`.
 

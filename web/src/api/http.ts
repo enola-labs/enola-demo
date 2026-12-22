@@ -1,4 +1,5 @@
 import axios from "axios";
+import { LOGIN_PATH } from "../pages/LoginPage";
 
 // Every call goes through this instance: it carries the API version prefix and
 // the session token.
@@ -15,4 +16,13 @@ export function setSession(next: string | null) {
 http.interceptors.request.use((config) => {
   if (token) config.headers.Authorization = `Bearer ${token}`;
   return config;
+});
+
+// An expired session sends the user back to sign in.
+http.interceptors.response.use(undefined, (error) => {
+  if (error.response?.status === 401) {
+    setSession(null);
+    window.location.assign(LOGIN_PATH);
+  }
+  return Promise.reject(error);
 });

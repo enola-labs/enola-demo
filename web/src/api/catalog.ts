@@ -12,6 +12,6 @@ export async function getProduct(id: string): Promise<Product> {
 }
 
 export async function listPromotions(): Promise<Promotion[]> {
-  const { data } = await http.get<Promotion[]>("/promotions");
+  const { data } = await http.get<Promotion[]>("/offers");
   return data;
 }

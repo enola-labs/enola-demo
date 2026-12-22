@@ -17,7 +17,7 @@ func mountCatalog(r chi.Router, catalog *service.Catalog) {
 	r.Get("/products", h.list)
 	r.Get("/products/{productID}", h.get)
 	r.Get("/products/{productID}/recommendations", h.recommendations)
-	r.Get("/promotions", h.promotions)
+	r.Get("/offers", h.promotions)
 }
 
 func (h catalogHandler) list(w http.ResponseWriter, r *http.Request) {

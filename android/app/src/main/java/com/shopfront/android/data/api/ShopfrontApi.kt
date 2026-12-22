@@ -42,6 +42,9 @@ interface ShopfrontApi {
     @PUT("account")
     suspend fun updateAccount(@Body body: AccountUpdate): Account
 
+    @GET("wishlist")
+    suspend fun wishlist(): List<Product>
+
     @POST("devices")
     suspend fun registerDevice(@Body body: DeviceRequest)
 }

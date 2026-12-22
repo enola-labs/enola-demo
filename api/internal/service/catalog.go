@@ -34,18 +34,3 @@ func (c *Catalog) Create(p domain.Product) error {
 func (c *Catalog) Promotions() ([]domain.Promotion, error) {
 	return c.db.Promotions()
 }
-
-// Recommendations returns the products most worth showing next to the given one.
-func (c *Catalog) Recommendations(productID string) ([]domain.Product, error) {
-	all, err := c.List()
-	if err != nil {
-		return nil, err
-	}
-	out := make([]domain.Product, 0, len(all))
-	for _, p := range all {
-		if p.ID != productID && p.Stock > 0 {
-			out = append(out, p)
-		}
-	}
-	return out, nil
-}

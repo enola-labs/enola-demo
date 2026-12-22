@@ -41,3 +41,7 @@ class AccountRepository(private val api: ShopfrontApi) {
     suspend fun update(name: String?, phone: String?): Account = api.updateAccount(AccountUpdate(name, phone))
     suspend fun registerDevice(token: String) = api.registerDevice(DeviceRequest(token))
 }
+
+class WishlistRepository(private val api: ShopfrontApi) {
+    suspend fun wishlist(): List<Product> = api.wishlist()
+}

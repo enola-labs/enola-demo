@@ -4,9 +4,8 @@
 #
 # usage: install-enola.sh [version]    version is like 0.5.10, or "latest" (default)
 #
-# The system check needs `requests` relations, the lost-caller finding and
-# annotations on the call a coverage finding names, so the release must include
-# enola #814 and the fixes for #840 to #844.
+# The demo needs enola 0.5.10 or later: older releases reject the `via: requests`
+# rule in api/enola-intent.yaml.
 set -eu
 
 VERSION="${1:-latest}"

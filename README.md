@@ -110,12 +110,16 @@ No secrets are needed: every job reads only this repository, with the default to
 ## Requirements
 
 [`ci/install-enola.sh`](ci/install-enola.sh) installs the latest enola release and
-checks its checksum. The `system` job needs a release that includes:
+checks its checksum, and enola-action installs the latest release too. Both jobs need
+enola 0.5.10 or later, the first release with:
 
-- enola #814: the `requests` relation between a client call and the route it
-  reaches, and the finding for a route that lost its last caller;
-- the fixes for enola #840 to #844: a coverage finding names the call that did not
-  resolve, with its file and line, so it can be annotated.
+- the `requests` relation between a client call and the route it reaches, which
+  `api/enola-intent.yaml` uses in a rule, and the finding for a route that lost its
+  last caller;
+- a coverage finding that names the call that did not resolve, with its file and
+  line, so it can be annotated.
+
+Older releases stop with an error on `via: requests`.
 
 ## Building the apps
 
@@ -129,7 +133,3 @@ iOS project is generated with XcodeGen from `ios/project.yml`.
   that directory (`src/api/http.ts` for `web/src/api/http.ts`), so GitHub lists
   them on the run but not on the pull request's files. The `system` job's
   annotations are placed correctly.
-- `enola check --base` run in an app's directory labels the base by the git remote
-  and the change by the directory, and declines to compare them. enola-action, and
-  [`ci/app-check.sh`](ci/app-check.sh) which stands in for it locally, pin the base
-  from the app's directory instead.

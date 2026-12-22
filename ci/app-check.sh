@@ -9,10 +9,8 @@
 # was at <base-ref>, puts the change back, and grades it. The exit status is enola
 # check's: 0 pass, 1 regression, 2 error, 3 not comparable.
 #
-# `enola check --base` would do this in one step, but run in a subdirectory it
-# labels the base by the git remote and the change by the directory, and declines
-# to compare them. Pinning from the app's directory on both sides, as enola-action
-# does, gives both the same label.
+# `enola check --base <ref>` does this in one step. The script pins the base
+# separately, as enola-action does, so the annotations run reuses the same pin.
 set -uo pipefail
 
 app=${1:?usage: ci/app-check.sh <app> <base-ref>}

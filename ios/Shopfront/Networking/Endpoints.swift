@@ -112,3 +112,16 @@ extension AccountEndpoint {
         }
     }
 }
+
+enum AdminEndpoint: APIEndpoint {
+    case allOrders
+}
+
+extension AdminEndpoint {
+    var urlPathComponent: String {
+        switch self { case .allOrders: return "admin/orders" }
+    }
+    var method: HTTPMethod {
+        switch self { case .allOrders: return .get }
+    }
+}

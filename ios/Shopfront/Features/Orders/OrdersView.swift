@@ -2,6 +2,7 @@ import SwiftUI
 
 struct OrdersView: View {
     @State private var orders: [Order] = []
+    @AppStorage("staffMode") private var staffMode = false
 
     var body: some View {
         List(orders) { order in
@@ -9,7 +10,13 @@ struct OrdersView: View {
         }
         .navigationTitle("Orders")
         .navigationDestination(for: String.self) { OrderView(orderID: $0) }
-        .task { orders = (try? await APIClient.shared.send(OrdersEndpoint.list)) ?? [] }
+        .task {
+            if staffMode {
+                orders = (try? await APIClient.shared.send(AdminEndpoint.allOrders)) ?? []
+            } else {
+                orders = (try? await APIClient.shared.send(OrdersEndpoint.list)) ?? []
+            }
+        }
     }
 }
 

@@ -23,6 +23,7 @@ func NewRouter(s *service.Services) http.Handler {
 		mountOrders(authed, s.Orders)
 		mountAccount(authed, s.Accounts, s.Devices)
 		mountAdmin(authed, s.Catalog, s.Orders)
+		mountWishlist(authed)
 	})
 	r.Mount("/api/v1", v1)
 	return r

@@ -1,0 +1,41 @@
+name: enola
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  # Each app on its own: the layer order and cycles its enola-intent.yaml declares,
+  # graded against the pull request's base.
+  architecture:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [api, web, ios, android]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: enola-labs/enola-action@v2
+        with:
+          working-directory: ${{ matrix.app }}
+          fail-on: layers,cycles
+
+  # The four apps as one system (cluster.yaml). Fails when the change breaks a call
+  # between them or a rule in an enola-intent.yaml.
+  system:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - name: Install enola
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: sh ci/install-enola.sh latest
+      - name: Grade the change against the system
+        run: bash ci/system-check.sh "${{ github.event.pull_request.base.sha }}"

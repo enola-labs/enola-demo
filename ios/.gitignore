@@ -1,0 +1,4 @@
+.enola/
+*.xcodeproj/
+DerivedData/
+build/

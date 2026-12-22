@@ -1,0 +1,7 @@
+# The Shopfront iOS app's intended architecture, read by enola.
+
+# Outermost first. A layer may depend on the layers below it, never above.
+layers:
+  - {name: app,        paths: ["Shopfront/App/**"]}
+  - {name: features,   paths: ["Shopfront/Features/**", "Shopfront/Push/**"]}
+  - {name: networking, paths: ["Shopfront/Networking/**"]}

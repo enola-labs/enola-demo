@@ -1,0 +1,7 @@
+# The Shopfront web app's intended architecture, read by enola.
+
+# Outermost first. A layer may depend on the layers below it, never above.
+layers:
+  - {name: pages,      paths: ["src/pages/**"]}
+  - {name: components, paths: ["src/components/**"]}
+  - {name: api,        paths: ["src/api/**"]}

@@ -1,0 +1,23 @@
+name: nightly
+
+# The system as it is on main. Pull requests are graded one at a time; this catches
+# two that each passed but break the system once both are merged.
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  system:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install enola
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: sh ci/install-enola.sh latest
+      - name: Check the system
+        run: bash ci/nightly.sh

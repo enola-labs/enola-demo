@@ -1,0 +1,23 @@
+# The Shopfront API's intended architecture, read by enola.
+
+# Outermost first. A layer may depend on the layers below it, never above.
+layers:
+  - {name: entry,    paths: ["cmd/**"]}
+  - {name: http,     paths: ["internal/httpapi/**"]}
+  - {name: service,  paths: ["internal/service/**"]}
+  - {name: store,    paths: ["internal/store/**"]}
+  - {name: domain,   paths: ["internal/domain/**"]}
+
+# Graded across repositories by the cross-repo check, where the iOS app is loaded too.
+components:
+  - name: ios-app
+    service: ios
+  - name: admin-api
+    service: api
+    match: ["internal/httpapi/admin.go"]
+rules:
+  - id: admin-is-web-only
+    forbid: ios-app
+    to: admin-api
+    via: requests
+    because: "the admin endpoints are for the web back office; the iOS app must not call them"

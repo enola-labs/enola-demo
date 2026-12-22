@@ -1,0 +1,7 @@
+# The Shopfront Android app's intended architecture, read by enola.
+
+# Outermost first. A layer may depend on the layers below it, never above.
+layers:
+  - {name: ui,         paths: ["app/src/main/java/com/shopfront/android/ui/**"]}
+  - {name: repository, paths: ["app/src/main/java/com/shopfront/android/data/repository/**"]}
+  - {name: api,        paths: ["app/src/main/java/com/shopfront/android/data/api/**"]}

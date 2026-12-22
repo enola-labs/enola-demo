@@ -1,0 +1,8 @@
+# The Shopfront system: one backend and the three clients that call it.
+# Each app is its own member, so enola joins every client call to the backend
+# route it reaches. Paths resolve relative to this file.
+repos:
+  - api
+  - web
+  - ios
+  - android

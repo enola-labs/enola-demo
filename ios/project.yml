@@ -1,0 +1,16 @@
+name: Shopfront
+options:
+  bundleIdPrefix: com.shopfront
+  deploymentTarget:
+    iOS: "18.0"
+targets:
+  Shopfront:
+    type: application
+    platform: iOS
+    sources: [Shopfront]
+    settings:
+      base:
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        CODE_SIGNING_ALLOWED: NO
